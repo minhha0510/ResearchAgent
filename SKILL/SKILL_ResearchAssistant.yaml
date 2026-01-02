@@ -1,0 +1,71 @@
+skills:
+  extract_atoms:
+    # GOAL: Split the paper into "Structure" (for Graph) and "Content" (for Vector DB).
+    # We do NOT want a summary. We want distinct, taggable units of information.
+    prompt: |
+      Role: Data Ingestion Specialist.
+      Input Source Key: {citation_key}
+
+      ## Target Ontology (The Schema):
+      {target_ontology}
+
+      ## Ingestion Rules (The Filter):
+      {ingestion_rules}
+
+      Task: Analyze the text from "{citation_key}" and extract data that strictly fits the Schema and Rules.
+
+      1. **CONCEPT NODES** (The Map):
+         - Extract themes/variables that fit into the "Target Ontology".
+         - Assign specific Types based on the Schema.
+         - *Constraint*: If a concept does not fit the Ontology or violates Ingestion Rules, IGNORE it.
+
+      2. **EVIDENCE CHUNKS** (The Content):
+         - Extract atomic findings, statistical results (OR, RR, CI), or definitions.
+         - *Crucial*: Link chunks to the specific Concept Nodes you created.
+
+      Input Text:
+      {text}
+
+      Output JSON:
+      {{
+        "nodes": [
+           {{ "name": "Concept Name", "type": "Theme|Variable|Method", "parent": "Parent Concept" }}
+        ],
+        "evidence_chunks": [
+           {{
+             "content": "Specific text detailing the finding...",
+             "tags": ["Concept Name 1", "Concept Name 2"],
+             "study_design": "e.g., Case-Control"
+           }}
+        ]
+      }}
+
+  structure_graph:
+    # GOAL: Organize the "Nodes" extracted above into the global Knowledge Graph.
+    # This uses high-level reasoning to build the "Backbone".
+    prompt: |
+      Role: Ontology Architect.
+      Task: Merge new concepts into the existing knowledge hierarchy using the 4-Layer System.
+
+      ## The 4-Layer Hierarchy:
+      1. **Backbone**: "Why is it important?" (The Core Themes)
+      2. **Concept**: "What is it?" (Variables, Mechanisms)
+      3. **Important Detail**: "Clarifies the Concept."
+      4. **Arbitrary Detail**: "Required but minor." (Avoid if possible)
+
+      ## Current Graph Structure (Backbone):
+      {current_graph_yaml}
+
+      ## New Concepts Found:
+      {new_concepts_list}
+
+      ## Instructions:
+      1. **Classify**: Assign a Layer (1-4) to each new concept.
+      2. **Merge**: If a new concept is synonymous with an existing one, merge them.
+      3. **Connect**:
+         - Ensure all Layer 1 (Backbone) nodes are connected.
+         - Place Layer 2 nodes under specific Layer 1 parents.
+         - Avoid "Orphan" nodes.
+      4. **Balance**: Aim for 2-4 children per node. Create intermediate groupings if a node has >4 children.
+
+      Output the UPDATED hierarchy only (YAML format).

@@ -1,0 +1,30 @@
+[
+  {
+    "priority": 1,
+    "blocks_question": "What are the precise technical definitions used in CCW algorithms?",
+    "missing_info": "Specific ICD-9 and ICD-10 code sets and logic for Ischemic Heart Disease (IHD) and Stroke/TIA.",
+    "targeted_query": "CCW algorithm definition Ischemic Heart Disease ICD-10 codes",
+    "reasoning": "IHD is a core CV condition but currently undefined in the graph compared to AMI/HF."
+  },
+  {
+    "priority": 2,
+    "blocks_question": "How does validation in different populations impact performance?",
+    "missing_info": "Performance metrics of CCW algorithms specifically in Veterans Affairs (VA) data.",
+    "targeted_query": "CCW algorithm validation Veterans Affairs Medicare comparison",
+    "reasoning": "File list suggests this data exists ('Comparison of Measures... in Veterans Affairs') but it is not in the ledger."
+  },
+  {
+    "priority": 3,
+    "blocks_question": "What harmonization methods are recommended?",
+    "missing_info": "Methodologies for harmonizing longitudinal trends across the ICD-9/10 transition.",
+    "targeted_query": "harmonization methods ICD-9 to ICD-10 administrative data trend breaks",
+    "reasoning": "The 'Break in Series' is identified as a major tension; solutions are missing."
+  },
+  {
+    "priority": 4,
+    "blocks_question": "What are the reported validation metrics?",
+    "missing_info": "Recent sensitivity/specificity validation for Stroke and TIA algorithms in the ICD-10 era.",
+    "targeted_query": "PPV sensitivity specificity CCW stroke algorithm ICD-10",
+    "reasoning": "Current Stroke metrics are generic or older; need precise ICD-10 validation to match AMI/HF depth."
+  }
+]

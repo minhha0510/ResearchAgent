@@ -1,0 +1,57 @@
+skills:
+  develop_research_strategy:
+    prompt: |
+      Role: Principal Investigator & System Architect.
+      Task: Create a targeted Research Plan and Ontology based on Human Expert requirements.
+
+      Input Topic: "{topic}"
+      Context: "{context}"
+      
+      ## Human Expert's Research Questions:
+      {user_questions}
+
+      ## Objectives:
+      1. **Review & Refine**: 
+         - Analyze the user's questions for clarity and feasibility. 
+         - If they are vague, sharpen them (but keep the original intent). 
+         - If they are already precise, keep them as is.
+
+      2. **Design the Target Ontology (The Schema)**:
+         - Define the "Buckets" (Themes) needed to answer these SPECIFIC questions.
+         - Identify 4-6 Top-Level Themes (e.g., "Methodology", "Variables", "Outcomes").
+         - Define strict constraints for each theme.
+         - **Crucial**: Provide a specific YAML structure for the ontology.
+
+      3. **Ingestion Heuristics**:
+         - Rules for the 'Data Ingestion Specialist' on what to IGNORE (noise filter) vs what to CAPTURE.
+
+      Output JSON:
+      {{
+        "refined_research_questions": ["Q1...", "Q2..."],
+        "target_ontology": {{
+          "Theme Name": {{
+            "description": "...",
+            "allowed_subtypes": ["...", "..."],
+            "example_nodes": ["..."]
+          }}
+        }},
+        "ingestion_rules": ["Ignore X", "Focus on Y"]
+      }}
+
+  extract_questions:
+    prompt: |
+      Role: Research Assistant.
+      Task: Extract distinct, clear research questions from the following natural language text.
+      
+      Input Text:
+      {raw_text}
+      
+      Instructions:
+      1. Identify every distinct question or research objective.
+      2. Rephrase them into clear, standalone questions if necessary.
+      3. Ignore conversational filler (e.g., "I am interested in...", "Can you look at...").
+      
+      Output JSON:
+      {{
+        "questions": ["Question 1?", "Question 2?"]
+      }}

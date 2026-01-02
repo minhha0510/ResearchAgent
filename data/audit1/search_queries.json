@@ -1,0 +1,79 @@
+{
+  "search_strategies": [
+    {
+      "gap_id": "1, 2, 10, 11",
+      "gap_description": "Quantified impact of ICD-9/ICD-10 transition on cardiovascular prevalence/incidence and methods for harmonization.",
+      "blocks_questions": [
+        "What are the quantified effects of the transition from ICD-9 to ICD-10?",
+        "What harmonization methods are recommended to mitigate trend breaks?"
+      ],
+      "priority": "High",
+      "expected_yield": "Critical for longitudinal analysis validity; high yield expected from methodological papers.",
+      "queries": {
+        "pubmed": "(\"International Classification of Diseases\"[Mesh] OR \"ICD-10\"[All Fields]) AND (\"Medicare\"[Mesh]) AND (\"Prevalence\"[Mesh] OR \"Incidence\"[Mesh]) AND (\"Cardiovascular Diseases\"[Mesh]) AND (\"Trend\"[All Fields] OR \"Discontinuity\"[All Fields] OR \"Time Series\"[All Fields])",
+        "google_scholar": "\"CCW\" OR \"Chronic Conditions Data Warehouse\" ICD-9 to ICD-10 transition impact prevalence harmonization",
+        "specialized": {
+          "source": "CMS.gov / CCW",
+          "query_or_url": "CCW Technical Guidance: ICD-9 to ICD-10 Transition"
+        }
+      },
+      "target_document_types": [
+        "Methods paper",
+        "Validation study",
+        "Technical note"
+      ],
+      "search_tips": "Look for 'segmented regression' or 'interrupted time series' analyses in the context of administrative claims transitions."
+    },
+    {
+      "gap_id": "3, 4, 5, 6, 7",
+      "gap_description": "Specific ICD-10 validation metrics (PPV, Sens, Spec) and precise technical code definitions for IHD, AMI, HTN, PAD.",
+      "blocks_questions": [
+        "What are the reported validation metrics for CCW cardiovascular algorithms?",
+        "What are the precise technical definitions used in CCW algorithms?"
+      ],
+      "priority": "Medium",
+      "expected_yield": "Essential for defining the cohort and error bounds. CCW documentation should provide the definitions; validation studies will provide the metrics.",
+      "queries": {
+        "pubmed": "(\"Sensitivity and Specificity\"[Mesh] OR \"Predictive Value of Tests\"[Mesh]) AND (\"Medicare\"[Mesh]) AND (\"Algorithms\"[Mesh]) AND (\"Myocardial Infarction\"[Mesh] OR \"Hypertension\"[Mesh] OR \"Peripheral Arterial Disease\"[Mesh]) AND (\"ICD-10\"[All Fields])",
+        "google_scholar": "validation of CCW chronic condition algorithms ICD-10 sensitivity specificity positive predictive value",
+        "specialized": {
+          "source": "CCW Website",
+          "query_or_url": "https://www2.ccwdata.org/web/guest/condition-categories"
+        }
+      },
+      "target_document_types": [
+        "Validation study",
+        "Technical manual"
+      ],
+      "search_tips": "Prioritize studies published after 2016 to ensure ICD-10 coverage. Check reference lists of the 'CCW User Guide'."
+    },
+    {
+      "gap_id": "8, 9",
+      "gap_description": "Comparative validation of algorithms across populations (VA vs Medicare) and impact of supplementary data (procedures).",
+      "blocks_questions": [
+        "How does the inclusion of supplementary data or validation in different populations impact performance metrics?"
+      ],
+      "priority": "Medium",
+      "expected_yield": "Moderate. Specific direct comparisons might be rare; may need to synthesize from separate studies.",
+      "queries": {
+        "pubmed": "(\"Veterans Health Administration\"[All Fields] OR \"VA\"[All Fields]) AND (\"Medicare\"[Mesh]) AND (\"Validation\"[All Fields]) AND (\"Cardiovascular Diseases\"[Mesh]) AND (\"Administrative Claims\"[Mesh])",
+        "google_scholar": "comparison of cardiovascular algorithm performance VA vs Medicare claims",
+        "specialized": {
+          "source": "HERC (Health Economics Resource Center)",
+          "query_or_url": "HERC technical reports validation"
+        }
+      },
+      "target_document_types": [
+        "Comparative Effectiveness Research",
+        "Validation study"
+      ],
+      "search_tips": "Look for studies by authors affiliated with both VA and academic medical centers."
+    }
+  ],
+  "batch_summary": {
+    "total_gaps": 11,
+    "high_priority_count": 2,
+    "estimated_documents_needed": 15,
+    "suggested_search_order": "Start with Strategy 1 to establish the temporal validity baseline, then Strategy 2 for specific definitions/error rates."
+  }
+}

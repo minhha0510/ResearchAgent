@@ -1,0 +1,134 @@
+{
+  "3a7bab7c": {
+    "title": "A Comparison of Dementia Diagnoses and Cognitive Function Measures in Medicare Claims and the Minimum Data Set",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://c:\\Users\\1234\\OneDrive - Vanderbilt\\Projects\\NASA\\CCW algorithms\\Reference documents\\A Comparison of Dementia Diagnoses and Cognitive Function Measures in Medicare Claims and the Minimum Data Set.pdf"
+  },
+  "f3652bca": {
+    "title": "A Comparison of Measures for Identifying Possible Dementia in Veterans Affairs Nursing Home Residents",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://c:\\Users\\1234\\OneDrive - Vanderbilt\\Projects\\NASA\\CCW algorithms\\Reference documents\\A Comparison of Measures for Identifying Possible Dementia in Veterans Affairs Nursing Home Residents.pdf"
+  },
+  "3905aaba": {
+    "title": "ccw-condition-categories-impact-of-transition-from-27-to-30",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://c:\\Users\\1234\\OneDrive - Vanderbilt\\Projects\\NASA\\CCW algorithms\\Reference documents\\Manuals_CCW\\ccw-condition-categories-impact-of-transition-from-27-to-30.pdf"
+  },
+  "c94e6079": {
+    "title": "01.CCW_overview",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://.\\01.CCW_overview.pdf"
+  },
+  "4c6575be": {
+    "title": "02.CCW_algorithm_technical_analysis",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://.\\02.CCW_algorithm_technical_analysis.pdf"
+  },
+  "1dbc0dc9": {
+    "title": "CMS Claims Algorithm Analysis & Incidence.rtf",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\CMS Claims Algorithm Analysis & Incidence.rtf"
+  },
+  "07cf56ef": {
+    "title": "ccw-medicare-data-user-guide",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-medicare-data-user-guide.pdf"
+  },
+  "d42742e7": {
+    "title": "ccw-technical-guidance-calculating-medicare-population-statistics",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-technical-guidance-calculating-medicare-population-statistics.pdf"
+  },
+  "5f799893": {
+    "title": "ccw-technical-guidance-getting-started-with-cms-medicare-administrative-research-files",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-technical-guidance-getting-started-with-cms-medicare-administrative-research-files.pdf"
+  },
+  "4a225255": {
+    "title": "ccw-technical-guidance-getting-started-with-max-data-files",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-technical-guidance-getting-started-with-max-data-files.pdf"
+  },
+  "8e9f0ccc": {
+    "title": "ccw-technical-guidance-options-for-determining-dually-eligibles",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-technical-guidance-options-for-determining-dually-eligibles.pdf"
+  },
+  "1a6cc0bc": {
+    "title": "ccw-technical-guidance-summarizing-and-describing-prescription-drug-utilization",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\ccw-technical-guidance-summarizing-and-describing-prescription-drug-utilization.pdf"
+  },
+  "d3428e74": {
+    "title": "Medicare-Medicaid Linked Enrollees Analytic Data Source (MMLEADS V2.0)",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents\\Manuals_CCW\\Medicare-Medicaid Linked Enrollees Analytic Data Source (MMLEADS V2.0).pdf"
+  },
+  "278fb696": {
+    "title": "27-CCW-chronic-condition-algorithms",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\27-CCW-chronic-condition-algorithms.pdf"
+  },
+  "fc2e1f3e": {
+    "title": "30-CCW-chronic-condition-algorithms",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\30-CCW-chronic-condition-algorithms.pdf"
+  },
+  "e03fd67c": {
+    "title": "ccw-condition-categories-impact-of-icd9-to-icd10-conversion",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\ccw-condition-categories-impact-of-icd9-to-icd10-conversion.pdf"
+  },
+  "2e2513be": {
+    "title": "Development of algorithms for identifying fatal cardiovascular disease in Medicare claims (2018)",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\Development of algorithms for identifying fatal cardiovascular disease in Medicare claims (2018).pdf"
+  },
+  "5d4427fb": {
+    "title": "Identifying Chronic Conditions in Medicare Claims Data_2011",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\Identifying Chronic Conditions in Medicare Claims Data_2011.pdf"
+  },
+  "5ce189f1": {
+    "title": "The impact of the ICD-9-CM to ICD-10-CM transition on the prevalence of birth defects among infant hospitalizations in the US",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\The impact of the ICD-9-CM to ICD-10-CM transition on the prevalence of birth defects among infant hospitalizations in the US.pdf"
+  },
+  "98be4257": {
+    "title": "Validating Publicly Available Crosswalks for Translating ICD-9 to ICD-10 Diagnosis Codes for CVD Research",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\Validating Publicly Available Crosswalks for Translating ICD-9 to ICD-10 Diagnosis Codes for CVD Research.pdf"
+  },
+  "091f96bc": {
+    "title": "Validation of ICD-10 Diagnosis Codes for Identification_2025",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\Validation of ICD-10 Diagnosis Codes for Identification_2025.pdf"
+  },
+  "34390e9d": {
+    "title": "Validity of International Classification of Diseases (ICD-10) diagnosis codes for identification of acute heart failure",
+    "authors": [],
+    "year": "n.d.",
+    "link": "file://Reference documents/Gap1\\Validity of International Classification of Diseases (ICD-10) diagnosis codes for identification of acute heart failure.pdf"
+  }
+}

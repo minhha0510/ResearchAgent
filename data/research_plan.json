@@ -1,0 +1,88 @@
+{
+  "refined_research_questions": [
+    "What are the precise technical definitions (ICD codes, claim types, lookback periods, exclusions) used in CCW algorithms for cardiovascular conditions in US Medicare data?",
+    "How do claim requirements (e.g., inpatient vs. outpatient counts) and specific ICD-9/ICD-10 code sets differ across cardiovascular conditions in CCW algorithms?",
+    "What are the reported validation metrics (Sensitivity, Specificity, PPV, NPV) for CCW cardiovascular algorithms, and how do they vary between pre-2015 (ICD-9) and post-2015 (ICD-10) eras?",
+    "How does the inclusion of supplementary data (e.g., procedure codes) or validation in different populations (e.g., VA vs. Medicare) impact the performance metrics of these algorithms?",
+    "What are the quantified effects of the transition from ICD-9 (V27) to ICD-10 (V30) on the prevalence and incidence rates of cardiovascular conditions?",
+    "What harmonization methods (e.g., union flags, simulations) and best practices (washout periods, stratified tiers) are recommended to mitigate trend breaks in longitudinal studies (1990-2022)?",
+    "How does the accuracy and utility of CCW algorithms compare to other comorbidity measures like HCC or Elixhauser, particularly for distinguishing index events from comorbidities?"
+  ],
+  "target_ontology": {
+    "Algorithm_Specification": {
+      "description": "Nodes capturing the explicit rules and logic defining a condition in the CCW.",
+      "allowed_subtypes": [
+        "Inclusion_Criteria",
+        "Exclusion_Criteria",
+        "Code_Set",
+        "Claim_Type_Requirement",
+        "Lookback_Period"
+      ],
+      "example_nodes": [
+        "AMI_Definition_V27",
+        "Heart_Failure_ICD10_List",
+        "1_Inpatient_Claim_Rule"
+      ]
+    },
+    "Performance_Metric": {
+      "description": "Quantitative validation results of the algorithms against a gold standard.",
+      "allowed_subtypes": [
+        "Sensitivity",
+        "Specificity",
+        "Positive_Predictive_Value",
+        "Negative_Predictive_Value",
+        "Kappa_Statistic"
+      ],
+      "example_nodes": [
+        "AMI_PPV_Post2015",
+        "HF_Sensitivity_ICD9"
+      ]
+    },
+    "Temporal_Transition": {
+      "description": "Factors and impacts related to changes in coding systems or algorithm versions over time.",
+      "allowed_subtypes": [
+        "ICD9_to_ICD10_Shift",
+        "Version_Change_Impact",
+        "Trend_Discontinuity",
+        "Harmonization_Technique"
+      ],
+      "example_nodes": [
+        "V27_to_V30_Prevalence_Drop",
+        "Code_Mapping_Bias"
+      ]
+    },
+    "Comparative_Analysis": {
+      "description": "Direct comparisons between CCW and other risk adjustment or comorbidity indices.",
+      "allowed_subtypes": [
+        "vs_Hierarchical_Condition_Categories",
+        "vs_Elixhauser_Index",
+        "vs_Clinical_Registry"
+      ],
+      "example_nodes": [
+        "CCW_vs_HCC_Predictive_Power",
+        "Agreement_with_Clinical_Data"
+      ]
+    },
+    "Study_Context": {
+      "description": "Metadata about the environment in which the algorithm was validated or applied.",
+      "allowed_subtypes": [
+        "Data_Source",
+        "Population_Demographics",
+        "Study_Era"
+      ],
+      "example_nodes": [
+        "Medicare_Fee_For_Service_Population",
+        "Veterans_Affairs_Dataset"
+      ]
+    }
+  },
+  "ingestion_rules": [
+    "IGNORE clinical treatment guidelines, drug efficacy studies, and pathophysiology descriptions unless they directly discuss algorithm definitions.",
+    "IGNORE non-US administrative data studies unless explicitly comparing to US Medicare definitions.",
+    "FOCUS on 'Methods' sections detailing specific ICD codes, claim counts, and reference periods.",
+    "FOCUS on 'Results' tables reporting PPV, Sensitivity, Specificity, and Kappa scores.",
+    "CAPTURE any mention of 'discontinuity', 'break in series', or 'harmonization' regarding ICD-9 to ICD-10 transitions.",
+    "CAPTURE specific rules regarding 'washout periods' and 'exclusion flags' (e.g., ruling out rule-out diagnoses).",
+    "Extract specific version numbers of CCW algorithms (e.g., V27, V30) whenever mentioned."
+  ]
+}

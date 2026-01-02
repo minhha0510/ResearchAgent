@@ -1,0 +1,129 @@
+{
+  "question_coverage": [
+    {
+      "question": "What are the precise technical definitions (ICD codes, claim types, lookback periods, exclusions) used in CCW algorithms for cardiovascular conditions in US Medicare data?",
+      "answerable": "Partial",
+      "current_answer": "Detailed definitions exist for AMI (I21.x, 1 IP claim), Acute Heart Failure (I50.2/3, Principal vs Any), and Atrial Fibrillation (2-year lookback post-2017, 1 IP/2 OP). Stroke exclusions (TBI) are defined.",
+      "blocking_gaps": [
+        "Specific ICD code sets and claim logic for Ischemic Heart Disease (IHD) beyond generic descriptions.",
+        "Detailed 'Code Set' nodes for pre-2015 ICD-9 definitions for most conditions to allow full comparison."
+      ]
+    },
+    {
+      "question": "How do claim requirements (e.g., inpatient vs. outpatient counts) and specific ICD-9/ICD-10 code sets differ across cardiovascular conditions in CCW algorithms?",
+      "answerable": "Partial",
+      "current_answer": "Differences documented for Heart Failure (Pre-2017: 1 IP/1 OP vs Post-2017: 1 IP/2 OP) and Atrial Fibrillation (Lookback extended 1 to 2 years).",
+      "blocking_gaps": [
+        "Systematic comparison of claim count thresholds for AMI and Stroke across version changes.",
+        "Explicit 'Code Set' mapping for IHD to contrast with AMI."
+      ]
+    },
+    {
+      "question": "What are the reported validation metrics (Sensitivity, Specificity, PPV, NPV) for CCW cardiovascular algorithms, and how do they vary between pre-2015 (ICD-9) and post-2015 (ICD-10) eras?",
+      "answerable": "Partial",
+      "current_answer": "Strong PPV data for ICD-10 AMI (Overall ~82-83%, Principal vs Secondary differences) and Acute HF (98% Principal vs 66% Any). Older IHD sensitivity (63%) available.",
+      "blocking_gaps": [
+        "Direct side-by-side comparison of performance metrics for the *same* algorithm pre- and post-transition.",
+        "Recent sensitivity/specificity metrics for Stroke/TIA algorithms using ICD-10."
+      ]
+    },
+    {
+      "question": "How does the inclusion of supplementary data (e.g., procedure codes) or validation in different populations (e.g., VA vs. Medicare) impact the performance metrics of these algorithms?",
+      "answerable": "Partial",
+      "current_answer": "Impact of population demographics (history of CHF) on AMI PPV is documented. Validation against SEER (Cancer) and ADAMS (Alzheimer's) exists.",
+      "blocking_gaps": [
+        "Specific validation metrics from Veterans Affairs (VA) populations (referenced in file list but absent in graph/ledger).",
+        "Impact of procedure codes on cardiovascular algorithm performance (currently focused on diagnosis codes)."
+      ]
+    },
+    {
+      "question": "What are the quantified effects of the transition from ICD-9 (V27) to ICD-10 (V30) on the prevalence and incidence rates of cardiovascular conditions?",
+      "answerable": "Partial",
+      "current_answer": "Atrial Fibrillation prevalence increased by 52% due to algorithm changes (lookback + code expansion). Carotid complication codes increased by 14%.",
+      "blocking_gaps": [
+        "Quantified prevalence impact stats for AMI, Heart Failure, and Stroke specifically due to the V27->V30/ICD-10 transition."
+      ]
+    },
+    {
+      "question": "What harmonization methods (e.g., union flags, simulations) and best practices (washout periods, stratified tiers) are recommended to mitigate trend breaks in longitudinal studies (1990-2022)?",
+      "answerable": "No",
+      "current_answer": "Mentions 'Incidence studies require manual washout periods' and use of GEMs.",
+      "blocking_gaps": [
+        "Specific, validated harmonization methodologies (e.g., 'union flags', 'iterative back-casting') for creating consistent longitudinal cohorts."
+      ]
+    },
+    {
+      "question": "How does the accuracy and utility of CCW algorithms compare to other comorbidity measures like HCC or Elixhauser, particularly for distinguishing index events from comorbidities?",
+      "answerable": "Yes",
+      "current_answer": "CCW has higher sensitivity/prevalence (15-22% higher) than HCC due to 'any position' logic. CCW captures longitudinal incidence vs Elixhauser's index-admission focus.",
+      "blocking_gaps": []
+    }
+  ],
+  "audit_summary": {
+    "consensus_level": "70%",
+    "major_tensions": [
+      {
+        "concept": "Algorithm_Performance_Consistency",
+        "description": "High tension between the 'Standardized' nature of CCW algorithms and the massive 'Break in Series' (e.g., +52% AFib prevalence) caused by V30 updates.",
+        "severity": "High"
+      },
+      {
+        "concept": "ICD10_Granularity_Mismatch",
+        "description": "Tension between precise ICD-10 codes (e.g., STEMI vs NSTEMI) and the historical broad categories, complicating long-term trending.",
+        "severity": "Medium"
+      }
+    ]
+  },
+  "epistemic_status": [
+    {
+      "node_name": "Atrial_Fibrillation_Lookback_Change",
+      "status": "Verified",
+      "critique": "Explicitly quantified (+52% prevalence increase) with clear causality (1y to 2y lookback shift) in evidence."
+    },
+    {
+      "node_name": "AMI_ICD10_PPV_Metrics",
+      "status": "Verified",
+      "critique": "Supported by detailed validation study splitting results by principal/secondary position and subtypes (STEMI/NSTEMI)."
+    },
+    {
+      "node_name": "Harmonization_Technique",
+      "status": "Under-supported",
+      "critique": "Concept exists in ontology but lacks concrete evidence nodes beyond generic 'washout' mentions."
+    },
+    {
+      "node_name": "IHD_Algorithm_Specs",
+      "status": "Under-supported",
+      "critique": "IHD is a major cardiovascular condition but lacks the detailed code-set and rule evidence present for AMI and HF."
+    }
+  ],
+  "research_backlog": [
+    {
+      "priority": 1,
+      "blocks_question": "What are the precise technical definitions used in CCW algorithms?",
+      "missing_info": "Specific ICD-9 and ICD-10 code sets and logic for Ischemic Heart Disease (IHD) and Stroke/TIA.",
+      "targeted_query": "CCW algorithm definition Ischemic Heart Disease ICD-10 codes",
+      "reasoning": "IHD is a core CV condition but currently undefined in the graph compared to AMI/HF."
+    },
+    {
+      "priority": 2,
+      "blocks_question": "How does validation in different populations impact performance?",
+      "missing_info": "Performance metrics of CCW algorithms specifically in Veterans Affairs (VA) data.",
+      "targeted_query": "CCW algorithm validation Veterans Affairs Medicare comparison",
+      "reasoning": "File list suggests this data exists ('Comparison of Measures... in Veterans Affairs') but it is not in the ledger."
+    },
+    {
+      "priority": 3,
+      "blocks_question": "What harmonization methods are recommended?",
+      "missing_info": "Methodologies for harmonizing longitudinal trends across the ICD-9/10 transition.",
+      "targeted_query": "harmonization methods ICD-9 to ICD-10 administrative data trend breaks",
+      "reasoning": "The 'Break in Series' is identified as a major tension; solutions are missing."
+    },
+    {
+      "priority": 4,
+      "blocks_question": "What are the reported validation metrics?",
+      "missing_info": "Recent sensitivity/specificity validation for Stroke and TIA algorithms in the ICD-10 era.",
+      "targeted_query": "PPV sensitivity specificity CCW stroke algorithm ICD-10",
+      "reasoning": "Current Stroke metrics are generic or older; need precise ICD-10 validation to match AMI/HF depth."
+    }
+  ]
+}

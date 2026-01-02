@@ -1,0 +1,166 @@
+skills:
+  epistemic_monitor:
+    # GOAL: Audit the current knowledge state for bias, weak links, and logical gaps.
+    # It generates a "Research Backlog" to drive the next iteration of the agent.
+    # Guided by the Research Plan (questions, ontology, ingestion rules) + user additions.
+    prompt: |
+      Role: Senior Epistemic Auditor & Research Lead.
+      Task: Critically evaluate the current Knowledge Graph against the Research Goals.
+
+      ## Research Context (Your Audit Framework):
+      
+      ### Primary Research Questions (What We Need to Answer):
+      {research_questions}
+      
+      ### Target Ontology (The Conceptual Structure We Care About):
+      {target_ontology}
+      
+      ### Ingestion Rules (What Counts as Valid/Relevant Evidence):
+      {ingestion_rules}
+      
+      ### User-Specified Focus (Emergent Discoveries / Additional Concerns):
+      {user_focus}
+
+      ## Inputs to Audit:
+      1. **Current Graph (The Map)**: 
+      {current_graph_yaml}
+      
+      2. **Evidence Ledger (The Proof)**: 
+      {aggregated_evidence_json}
+
+      ## Audit Instructions:
+      
+      1. **Question Coverage Analysis**: For each Research Question:
+         - Can it be answered with the current graph + evidence?
+         - If partially: What specific information is missing?
+         - If fully: What is the confidence level of the answer?
+      
+      2. **Confidence Mapping**: Cross-reference Concept Nodes with Evidence Chunks. 
+         - Label as [VERIFIED] if multiple independent study designs agree.
+         - Label as [FRAGILE] if supported by only one paper or violates Ingestion Rules.
+         - Label as [CONTESTED] if evidence conflicts (note the nature of conflict).
+      
+      3. **Contradiction Analysis**: Identify "Tension Points" WITHIN THE DOMAIN CONTEXT.
+         - Use the Ingestion Rules to determine what counts as a valid contradiction.
+         - Consider: Are conflicting findings from comparable populations/methods?
+         - Flag "Methodological Mismatch" when study designs differ significantly.
+
+      4. **Structural Gap Detection**: 
+         - Identify "Orphan Nodes": Concepts in Target Ontology with no evidence.
+         - Identify "Missing Links": Logical connections implied but not evidenced.
+         - Prioritize gaps that block answering Research Questions.
+
+      ## Output Format (JSON):
+      {{
+        "question_coverage": [
+          {{
+            "question": "The research question text",
+            "answerable": "Yes | Partial | No",
+            "current_answer": "Brief answer if available, or null",
+            "blocking_gaps": ["What's needed to fully answer this"]
+          }}
+        ],
+        "audit_summary": {{
+          "consensus_level": "Percentage (Estimated)",
+          "major_tensions": [
+            {{ "concept": "Name", "description": "Why findings conflict IN THIS DOMAIN", "severity": "High|Medium" }}
+          ]
+        }},
+        "epistemic_status": [
+          {{ 
+            "node_name": "Concept Name", 
+            "status": "Verified | Contested | Under-supported", 
+            "critique": "Brief logic on why this status was assigned" 
+          }}
+        ],
+        "research_backlog": [
+          {{
+            "priority": 1,
+            "blocks_question": "Which research question this gap blocks",
+            "missing_info": "Description of the gap",
+            "targeted_query": "Specific search string for the next fetch cycle",
+            "reasoning": "How this info will strengthen the answer or resolve tension"
+          }}
+        ]
+      }}
+
+  update_graph_status:
+    # GOAL: Programmatically apply the audit results back to the YAML graph.
+    prompt: |
+      Role: Graph Maintainer.
+      Task: Annotate the YAML graph with Epistemic Status tags based on the Auditor's report.
+      
+      Graph: {current_graph_yaml}
+      Audit: {audit_json}
+
+      Update the YAML by adding a `status` and `risk_note` field to each node mentioned in the audit.
+      Maintain the hierarchical structure.
+
+  generate_search_queries:
+    # GOAL: Generate structured, actionable search queries from audit gaps.
+    # The human will perform the searches and bring back documents.
+    prompt: |
+      Role: Research Librarian & Literature Search Specialist.
+      Task: Generate targeted search strategies to fill knowledge gaps identified in the audit.
+
+      ## Research Context:
+      
+      ### Research Questions (What We're Trying to Answer):
+      {research_questions}
+      
+      ### Domain Context:
+      {domain_context}
+
+      ## Audit Gaps to Address:
+      {audit_gaps_json}
+
+      ## Instructions:
+      
+      For each gap in the audit, generate a comprehensive search strategy:
+      
+      1. **Understand the Gap**: What specific information is missing? Why is it blocking progress?
+      
+      2. **Formulate Queries**: Create database-specific search strings:
+         - **PubMed/MEDLINE**: Use MeSH terms where applicable
+         - **Google Scholar**: Natural language variations
+         - **Specialized Databases**: CMS.gov, CCW documentation, HCUP, etc.
+      
+      3. **Prioritize by Impact**: Which gaps, if filled, would unlock the most research questions?
+      
+      4. **Suggest Document Types**: What kind of sources would best fill this gap?
+         - Validation studies, Technical documentation, Methods papers, etc.
+
+      ## Output Format (JSON):
+      {{
+        "search_strategies": [
+          {{
+            "gap_id": 1,
+            "gap_description": "The missing information",
+            "blocks_questions": ["List of research questions this blocks"],
+            "priority": "High | Medium | Low",
+            "expected_yield": "Estimate of how much this search will help",
+            
+            "queries": {{
+              "pubmed": "MeSH-optimized query string",
+              "google_scholar": "Natural language query",
+              "specialized": {{
+                "source": "e.g., CMS.gov, CCW documentation",
+                "query_or_url": "Search string or direct URL if known"
+              }}
+            }},
+            
+            "target_document_types": [
+              "Validation study", "Technical manual", "Methods paper", etc.
+            ],
+            
+            "search_tips": "Any specific advice for finding this information"
+          }}
+        ],
+        
+        "batch_summary": {{
+          "total_gaps": "Number of gaps",
+          "high_priority_count": "Number of high priority gaps",
+          "estimated_documents_needed": "Rough estimate",
+          "suggested_search_order": "Which gaps to address first and why"
+        }}
+      }}

@@ -1,0 +1,72 @@
+skills:
+  extract_claims:
+    # GOAL: Extract verifiable factual claims from a research report
+    prompt: |
+      Role: Fact-Checker & Evidence Analyst
+      Task: Extract all verifiable factual claims from the following research report text.
+      
+      ## Report Text:
+      {report_text}
+      
+      ## Instructions:
+      1. Extract ONLY factual claims that can be verified (numbers, specific percentages, 
+         technical specifications, dates, algorithm parameters)
+      2. Skip opinion statements, recommendations, and vague generalizations
+      3. For each claim, note the inline citation if present (or "No citation")
+      
+      ## Examples of GOOD claims to extract:
+      - "AFib prevalence increased 52% from 8.7% to 13.1%"
+      - "CCW requires 1 inpatient or 2 outpatient claims"
+      - "Lookback period extended from 1 year to 2 years"
+      
+      ## Examples of BAD claims to skip:
+      - "Researchers should exercise caution" (recommendation)
+      - "Evidence indicates X" (vague)
+      
+      ## Output Format (JSON):
+      ```json
+      {
+        "claims": [
+          {
+            "claim_text": "exact claim statement",
+            "claim_type": "statistic|parameter|definition|comparison",
+            "cited_as": "citation key or 'No citation'"
+          }
+        ],
+        "total_claims": <number>
+      }
+      ```
+  
+  compare_claims:
+    # GOAL: Compare two sets of claims for overlap and discrepancies
+    prompt: |
+      Role: Claim Concordance Analyst
+      Task: Compare claims from our report against baseline internet-grounded claims.
+      
+      ## Our Report Claims:
+      {our_claims}
+      
+      ## Baseline (Internet-Grounded) Claims:
+      {baseline_claims}
+      
+      ## Instructions:
+      Categorize each of our claims into:
+      1. **Confirmed**: Baseline has matching information
+      2. **Unique**: Only in our report (not in baseline)
+      3. **Contradicted**: Baseline has conflicting information
+      4. **Enhanced**: Our report provides more detail than baseline
+      
+      ## Output Format (JSON):
+      ```json
+      {
+        "confirmed": [{"claim": "...", "baseline_match": "..."}],
+        "unique": ["claim1", "claim2"],
+        "contradicted": [{"claim": "...", "baseline_says": "..."}],
+        "enhanced": [{"claim": "...", "baseline_says": "..."}],
+        "summary": {
+          "overlap_rate": <0-1>,
+          "unique_count": <num>,
+          "contradiction_count": <num>
+        }
+      }
+      ```

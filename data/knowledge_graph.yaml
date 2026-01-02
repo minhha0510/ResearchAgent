@@ -1,0 +1,680 @@
+themes:
+  Chronic_Condition_Identification:
+    description: The fundamental goal of using algorithms to identify chronic conditions
+      in administrative data for research, quality measurement, and surveillance.
+    layer: 1
+  Algorithm_Design_Principles:
+    description: The core methodological components and logic that define how condition
+      identification algorithms are constructed.
+    layer: 1
+  Algorithm_Performance_Validation:
+    description: The critical assessment of algorithm accuracy against established
+      benchmarks or clinical truth.
+    layer: 1
+  Study_Design_Context:
+    description: The essential parameters of the data source and study design that
+      frame algorithm application.
+    layer: 1
+  CCW_Algorithm_Framework:
+    parent: Algorithm_Design_Principles
+    description: The general logic and shared specifications for Chronic Condition
+      Warehouse (CCW) algorithms.
+    layer: 2
+    type: Algorithm_Specification
+  Specific_Condition_Algorithms:
+    parent: Chronic_Condition_Identification
+    description: Individual algorithms designed to identify specific medical conditions,
+      grouped by clinical category.
+    layer: 2
+    type: Algorithm_Specification
+  Performance_Metrics_Comparative:
+    parent: Algorithm_Performance_Validation
+    description: Measures of algorithm accuracy (PPV, sensitivity, specificity) compared
+      to a reference standard.
+    layer: 2
+    type: Performance_Metric
+  Data_Source_Requirements:
+    parent: Study_Design_Context
+    description: Specifications for the administrative data source required to run
+      the algorithms.
+    layer: 2
+    type: Study_Context
+  CCW_General_Logic:
+    parent: CCW_Algorithm_Framework
+    description: The overarching logic common to CCW algorithms (e.g., use of claims
+      data, lookback periods).
+    layer: 3
+    type: Algorithm_Specification
+  ICD10_Codes_Any_Position:
+    parent: CCW_General_Logic
+    description: A rule specifying that diagnosis codes appearing in any position
+      on a claim qualify for algorithm consideration.
+    layer: 3
+    type: Algorithm_Specification
+  Claim_Type_Thresholds:
+    parent: CCW_General_Logic
+    description: The minimum number of specific claim types (inpatient, outpatient,
+      carrier) required within a period to flag a condition.
+    layer: 3
+    type: Algorithm_Specification
+  Lookback_Periods:
+    parent: CCW_General_Logic
+    description: The defined time window (e.g., 1 year, 2 years) prior to index date
+      used to search for qualifying claims.
+    layer: 3
+    type: Algorithm_Specification
+  Continuous_Enrollment_Requirement: null
+  Incidence_Study_Washout_Period:
+    parent: CCW_General_Logic
+    description: A prolonged period (e.g., 2+ years) with no condition-specific claims,
+      used to distinguish new incident cases from prevalent ones.
+    layer: 3
+    type: Algorithm_Specification
+  IHD_Algorithm:
+    parent: Cardiovascular_Condition_Algorithms
+    description: Algorithm for identifying Ischemic Heart Disease.
+    layer: 4
+    type: Algorithm_Specification
+  Cerebrovascular_Algorithm_No_Stroke_TIA:
+    parent: Cardiovascular_Condition_Algorithms
+    description: Algorithm for identifying cerebrovascular disease, excluding stroke/TIA.
+    layer: 4
+    type: Algorithm_Specification
+  Brain_Cancer_Algorithm:
+    parent: Cancer_Condition_Algorithms
+    description: Algorithm for identifying Brain Cancer.
+    layer: 4
+    type: Algorithm
+  Alzheimers_Disease_Algorithm:
+    parent: Neurological_Condition_Algorithms
+    description: Algorithm for identifying Alzheimer's Disease and Related Dementias.
+    layer: 4
+    type: Algorithm_Specification
+  Parkinsons_Disease_Algorithm:
+    parent: Neurological_Condition_Algorithms
+    description: Algorithm for identifying Parkinson's Disease.
+    layer: 4
+    type: Algorithm_Specification
+  Dementia_Non_Alz_Algorithm:
+    parent: Neurological_Condition_Algorithms
+    description: Algorithm for identifying non-Alzheimer's Dementia.
+    layer: 4
+    type: Algorithm_Specification
+  ALS_Algorithm:
+    parent: Neurological_Condition_Algorithms
+    description: Algorithm for identifying Amyotrophic Lateral Sclerosis.
+    layer: 4
+    type: Algorithm_Specification
+  Suicide_Self_Harm_Algorithm:
+    parent: Mental_Health_Condition_Algorithms
+    description: Algorithm for identifying Suicide and Self-Harm events.
+    layer: 4
+    type: Algorithm_Specification
+  IHD_Validation_vs_Self_Report:
+    parent: Performance_Metrics_Comparative
+    description: Performance of the IHD algorithm validated against self-reported
+      survey data.
+    layer: 3
+    type: Performance_Metric
+  Cerebrovascular_PPV_vs_Charts:
+    parent: Performance_Metrics_Comparative
+    description: Positive Predictive Value of the Cerebrovascular algorithm compared
+      to medical chart review.
+    layer: 3
+    type: Performance_Metric
+  Brain_Cancer_PPV_Sensitivity_vs_SEER:
+    parent: Performance_Metrics_Comparative
+    description: PPV and Sensitivity of the Brain Cancer algorithm compared to SEER
+      registry data.
+    layer: 3
+    type: Performance_Metric
+  Alzheimers_Sensitivity_Specificity_vs_ADAMS:
+    parent: Performance_Metrics_Comparative
+    description: Sensitivity and Specificity of the Alzheimer's algorithm compared
+      to ADAMS clinical assessment.
+    layer: 3
+    type: Performance_Metric
+  Parkinsons_PPV_Sensitivity_vs_Clinical_Criteria:
+    parent: Performance_Metrics_Comparative
+    description: PPV and Sensitivity of the Parkinson's algorithm compared to clinical
+      diagnostic criteria.
+    layer: 3
+    type: Performance_Metric
+  Dementia_Non_Alz_Sensitivity_Specificity_vs_MDS:
+    parent: Performance_Metrics_Comparative
+    description: Sensitivity and Specificity of the non-Alzheimer's Dementia algorithm
+      compared to MDS data.
+    layer: 3
+    type: Performance_Metric
+  ALS_PPV_vs_El_Escorial_Criteria:
+    parent: Performance_Metrics_Comparative
+    description: PPV of the ALS algorithm compared to the El Escorial clinical criteria.
+    layer: 3
+    type: Performance_Metric
+  Suicide_Self_Harm_PPV_vs_Charts:
+    parent: Performance_Metrics_Comparative
+    description: PPV of the Suicide/Self-Harm algorithm compared to medical chart
+      review.
+    layer: 3
+    type: Performance_Metric
+  Medicare_FFS_Data_Source:
+    parent: Data_Source_Requirements
+    description: The primary data source for CCW algorithms, specifically Medicare
+      Fee-for-Service claims (Parts A & B).
+    layer: 3
+    type: Study_Context
+  CCW_vs_HCC_Comparison:
+    parent: Comparative_Frameworks
+    description: A comparative analysis highlighting differences between CCW condition
+      flags and HCC risk adjustment models.
+    layer: 3
+    type: Comparative_Analysis
+  Algorithm_Logic_Components:
+    parent: Algorithm_Design_Principles
+    description: Core logical building blocks (inclusion/exclusion rules, temporal
+      parameters) used across algorithms.
+    layer: 2
+    type: Algorithm_Specification
+  Algorithm_Evolution_Context:
+    parent: Algorithm_Design_Principles
+    description: The impact of changes in coding systems, algorithm versions, and
+      specifications over time.
+    layer: 2
+    type: Temporal_Transition
+  Comparative_Frameworks:
+    parent: Algorithm_Design_Principles
+    description: Comparisons between the CCW algorithmic approach and other clinical
+      or risk-adjustment classification systems.
+    layer: 2
+    type: Comparative_Analysis
+  Inclusion_Criteria:
+    parent: Algorithm_Logic_Components
+    description: Rules defining the diagnosis codes and claim patterns required to
+      flag a condition.
+    layer: 3
+    type: Algorithm_Specification
+  Exclusion_Criteria:
+    parent: Algorithm_Logic_Components
+    description: Rules defining diagnosis codes or conditions that disqualify a case
+      or refine the target population.
+    layer: 3
+    type: Algorithm_Specification
+  Medicare_FFS_Population:
+    parent: Data_Source_Requirements
+    description: The demographic and enrollment characteristics of the Medicare FFS
+      population used by CCW algorithms.
+    layer: 3
+    type: Study_Context
+  Incident_Diabetes_Definition:
+    parent: Inclusion_Criteria
+    description: Rule specifying claim patterns (e.g., 1 inpatient OR 2 outpatient
+      codes) to define incident diabetes cases.
+    layer: 4
+    type: Algorithm_Specification
+  Alzheimers_V27_Rule:
+    parent: Inclusion_Criteria
+    description: The specific diagnosis code set and claim logic used in the Version
+      27 Alzheimer's algorithm.
+    layer: 4
+    type: Algorithm_Specification
+  Alzheimers_V30_Rule:
+    parent: Inclusion_Criteria
+    description: The updated diagnosis code set and claim logic used in the Version
+      30 Alzheimer's algorithm.
+    layer: 4
+    type: Algorithm_Specification
+  Heart_Failure_Rule_Evolution:
+    parent: Inclusion_Criteria
+    description: Changes in the diagnosis codes or claim thresholds for heart failure
+      identification across algorithm versions.
+    layer: 4
+    type: Algorithm_Specification
+  COPD_Incident_Rule:
+    parent: Inclusion_Criteria
+    description: Rule defining claim patterns (e.g., 1 inpatient OR 2 outpatient codes)
+      to identify incident COPD.
+    layer: 4
+    type: Algorithm_Specification
+  Atrial_Fibrillation_Lookback:
+    parent: Lookback_Periods
+    description: The specific lookback period (e.g., 1 year) defined for identifying
+      atrial fibrillation.
+    layer: 4
+    type: Algorithm_Specification
+  Stroke_TBI_Exclusion:
+    parent: Exclusion_Criteria
+    description: Rule excluding patients with stroke or traumatic brain injury codes
+      from certain dementia algorithms.
+    layer: 4
+    type: Algorithm_Specification
+  AMI_vs_Old_MI_Exclusion:
+    parent: Exclusion_Criteria
+    description: Rule distinguishing and excluding old myocardial infarction codes
+      when identifying acute myocardial infarction (AMI).
+    layer: 4
+    type: Algorithm_Specification
+  V27_to_V30_Transition:
+    parent: Algorithm_Evolution_Context
+    description: The impact of updating from CCW algorithm version 27 to version 30
+      on condition identification rates.
+    layer: 3
+    type: Temporal_Transition
+  ICD9_to_ICD10_Alzheimers_Shift:
+    parent: Algorithm_Evolution_Context
+    description: Changes in Alzheimer's disease case identification resulting from
+      the transition from ICD-9-CM to ICD-10-CM codes.
+    layer: 3
+    type: Temporal_Transition
+  Algorithmic_Break_in_Series:
+    parent: Algorithm_Evolution_Context
+    description: A discontinuity in trend data caused by a change in algorithm logic
+      or code sets, requiring analytical caution.
+    layer: 3
+    type: Temporal_Transition
+  CCW_vs_Elixhauser_Comparison:
+    parent: Comparative_Frameworks
+    description: A comparative analysis highlighting differences between CCW condition
+      flags and the Elixhauser comorbidity index.
+    layer: 3
+    type: Comparative_Analysis
+  CCW_Condition_Versions:
+    parent: CCW_Algorithm_Framework
+    description: The standardized sets of chronic condition categories defined by
+      CCW over time.
+    layer: 3
+    type: Algorithm_Specification
+  27_CCW_Chronic_Conditions:
+    parent: CCW_Condition_Versions
+    description: Predefined chronic condition categories available from 1999-2020
+      (includes V27).
+    layer: 4
+    type: Algorithm_Specification
+  30_CCW_Chronic_Conditions:
+    parent: CCW_Condition_Versions
+    description: Updated chronic condition categories available from 2017 forward
+      (includes V30).
+    layer: 4
+    type: Algorithm_Specification
+  Medicare_FFS_Population_2017:
+    parent: Medicare_FFS_Population
+    description: Medicare Fee-For-Service beneficiaries in the 2017 reporting period
+      used for prevalence comparison.
+    layer: 4
+    type: Study_Context
+  Logic_Modification_Types:
+    parent: Algorithm_Evolution_Context
+    description: Specific categories of logical changes made during algorithm updates.
+    layer: 3
+    type: Temporal_Transition
+  Lookback_Period_Change:
+    parent: Logic_Modification_Types
+    description: Modifications to the reference period (e.g., 1 year to 2 years) in
+      CCW algorithms.
+    layer: 4
+    type: Algorithm_Specification
+  Claim_Type_Requirement_Change:
+    parent: Logic_Modification_Types
+    description: Changes in the number or type of claims (e.g., HOP, Carrier, SNF,
+      HHA) required to meet condition criteria.
+    layer: 4
+    type: Algorithm_Specification
+  Diagnosis_Code_Search_Expansion:
+    parent: Logic_Modification_Types
+    description: Expansion of diagnosis code examination from specific positions (e.g.,
+      first 2) to all diagnosis codes on a claim.
+    layer: 4
+    type: Algorithm_Specification
+  CCW_Master_Beneficiary_Summary_File:
+    parent: Data_Source_Requirements
+    description: The specific administrative file (MBSF) containing enrollment data
+      and the 30 CCW Chronic Condition segments/flags.
+    layer: 3
+    type: Study_Context
+  Medicare_Advantage_Encounter_Data_2015:
+    parent: Data_Source_Requirements
+    description: The inclusion of encounter data for Medicare Advantage beneficiaries
+      starting in 2015, expanding the surveillance scope.
+    layer: 3
+    type: Study_Context
+  Part_D_Cohort_Denominator_Criteria:
+    parent: Inclusion_Criteria
+    description: Specific enrollment and coverage requirements used as the denominator
+      for Part D medication utilization algorithms.
+    layer: 4
+    type: Algorithm_Specification
+  PDE_File_Source_Transition_2012:
+    parent: Algorithm_Evolution_Context
+    description: The methodological shift in how Prescription Drug Event (PDE) files
+      were sourced or processed starting in 2012.
+    layer: 3
+    type: Temporal_Transition
+  Ever_Condition_Status:
+    parent: CCW_General_Logic
+    description: Logic where a condition flag remains active indefinitely once criteria
+      are met, often accompanied by an 'Ever' date.
+    layer: 4
+    type: Algorithm_Specification
+  MMLEADS_Data_Source:
+    parent: Data_Source_Requirements
+    description: Medicare-Medicaid Linked Enrollees Analytic Data Source (V2.0) for
+      comprehensive dual-eligible analysis.
+    layer: 3
+    type: Study_Context
+  Medicaid_Integration_Logic:
+    parent: MMLEADS_Data_Source
+    description: Methodology for integrating Medicaid claims with Medicare data to
+      identify conditions in dually eligible populations.
+    layer: 4
+    type: Algorithm_Specification
+  Data_Availability_2000_Forward:
+    parent: Data_Source_Requirements
+    description: The temporal availability of standard CCW data files starting from
+      calendar year 2000.
+    layer: 4
+    type: Study_Context
+  Mental_Health_Tobacco_Expansion:
+    parent: CCW_Condition_Versions
+    description: Expanded set of condition categories covering mental health and tobacco
+      use included in later CCW versions.
+    layer: 4
+    type: Algorithm_Specification
+  Disability_Conditions_Group:
+    parent: CCW_Condition_Versions
+    description: Specific condition categories for intellectual, developmental, and
+      physical disabilities.
+    layer: 4
+    type: Algorithm_Specification
+  Cardiovascular_Condition_Algorithms:
+    parent: Specific_Condition_Algorithms
+    description: Algorithms targeting heart and vascular conditions.
+    layer: 3
+    type: Algorithm_Specification
+  Neurological_Condition_Algorithms:
+    parent: Specific_Condition_Algorithms
+    description: Algorithms targeting brain and nervous system disorders.
+    layer: 3
+    type: Algorithm_Specification
+  Cancer_Condition_Algorithms:
+    parent: Specific_Condition_Algorithms
+    description: Algorithms targeting specific types of malignancies.
+    layer: 3
+    type: Algorithm_Specification
+  General_Chronic_Algorithms:
+    parent: Specific_Condition_Algorithms
+    description: Algorithms targeting systemic, metabolic, respiratory, and other
+      chronic conditions.
+    layer: 3
+    type: Algorithm_Specification
+  AMI_Algorithm:
+    parent: Cardiovascular_Condition_Algorithms
+    description: Algorithm for identifying Acute Myocardial Infarction.
+    layer: 4
+    type: Algorithm_Specification
+  Atrial_Fibrillation_Algorithm:
+    parent: Cardiovascular_Condition_Algorithms
+    description: Algorithm for identifying Atrial Fibrillation.
+    layer: 4
+    type: Algorithm_Specification
+  Breast_Cancer_Algorithm:
+    parent: Cancer_Condition_Algorithms
+    description: Algorithm for identifying Breast Cancer.
+    layer: 4
+    type: Algorithm_Specification
+  Colorectal_Cancer_Algorithm:
+    parent: Cancer_Condition_Algorithms
+    description: Algorithm for identifying Colorectal Cancer.
+    layer: 4
+    type: Algorithm_Specification
+  Endometrial_Cancer_Algorithm:
+    parent: Cancer_Condition_Algorithms
+    description: Algorithm for identifying Endometrial Cancer.
+    layer: 4
+    type: Algorithm_Specification
+  Lung_Cancer_Algorithm:
+    parent: Cancer_Condition_Algorithms
+    description: Algorithm for identifying Lung Cancer.
+    layer: 4
+    type: Algorithm_Specification
+  Mental_Health_Condition_Algorithms:
+    parent: Specific_Condition_Algorithms
+    description: Algorithms targeting mental health and psychiatric disorders.
+    layer: 3
+    type: null
+  Algorithm_Overestimation_Bias:
+    parent: Performance_Metrics_Comparative
+    description: The tendency of claims-based algorithms to overestimate prevalence
+      due to false positives, often detailed in validation studies.
+    layer: 3
+    type: Performance_Metric
+  ICD10_Validation_Study_2020:
+    parent: Algorithm_Evolution_Context
+    description: Research validating the accuracy and impact of ICD-10 codes on condition
+      prevalence after the 2015 transition.
+    layer: 3
+    type: Temporal_Transition
+  CMS_OTCC_Condition_List:
+    parent: CCW_Condition_Versions
+    description: The "Other Chronic or Potentially Disabling Conditions" (OTCC) algorithms,
+      a supplemental set to the standard CCW lists.
+    layer: 4
+    type: Algorithm_Specification
+  NHEFS_Medicare_Linkage_1991_2000:
+    parent: Data_Source_Requirements
+    description: NHANES I Epidemiologic Follow-up Study linked to Medicare claims
+      (MedPAR, Outpatient, Carrier) used for algorithm validation.
+    layer: 3
+    type: Study_Context
+  CCW_vs_NHEFS_Survey_Data:
+    parent: Performance_Metrics_Comparative
+    description: A comparative validation study framework evaluating CCW algorithms
+      against NHEFS survey, exam, and facility record data.
+    layer: 3
+    type: Comparative_Analysis
+  CCW_Diabetes_Sensitivity_vs_NHEFS:
+    parent: CCW_vs_NHEFS_Survey_Data
+    description: Sensitivity of the CCW algorithm for identifying preexisting diabetes
+      compared to NHEFS standards.
+    layer: 4
+    type: Performance_Metric
+  CCW_Arthritis_Sensitivity_vs_NHEFS:
+    parent: CCW_vs_NHEFS_Survey_Data
+    description: Sensitivity of the CCW algorithm for identifying preexisting arthritis
+      compared to NHEFS standards.
+    layer: 4
+    type: Performance_Metric
+  Validation_Methodologies:
+    parent: Algorithm_Performance_Validation
+    description: Specific methods and procedures used to validate algorithm performance
+      and code translations.
+    layer: 2
+    type: Methodology
+  Carotid_Revascularization_Complications_ICD9:
+    parent: Inclusion_Criteria
+    description: Initial set of 126 ICD-9 diagnosis codes used for complication identification
+      after carotid revascularization.
+    layer: 4
+    type: Code_Set
+  Carotid_Revascularization_Complications_ICD10:
+    parent: Inclusion_Criteria
+    description: Translated set of 143 ICD-10 diagnosis codes for carotid revascularization
+      complications derived via GEM and manual validation.
+    layer: 4
+    type: Code_Set
+  EVAR_Complications_ICD9:
+    parent: Inclusion_Criteria
+    description: Initial set of 97 ICD-9 codes for complications after endovascular
+      aortic aneurysm repair.
+    layer: 4
+    type: Code_Set
+  EVAR_Complications_ICD10:
+    parent: Inclusion_Criteria
+    description: Translated set of 108 ICD-10 codes for EVAR complications.
+    layer: 4
+    type: Code_Set
+  ICD9_to_ICD10_Transition_Event:
+    parent: Algorithm_Evolution_Context
+    description: The October 1, 2015 transition from ICD-9 to ICD-10 codes in US health
+      care billing, causing potential breaks in data series.
+    layer: 3
+    type: Temporal_Transition
+  General_Equivalence_Mappings_GEM:
+    parent: Algorithm_Evolution_Context
+    description: Publicly available database and methodology used to translate ICD-9
+      to ICD-10, utilizing forward mapping strategies.
+    layer: 3
+    type: Harmonization_Technique
+  Code_Count_Expansion_Carotid:
+    parent: ICD9_to_ICD10_Transition_Event
+    description: The quantitative increase in code volume (14%) when moving from ICD-9
+      to ICD-10 for carotid complications.
+    layer: 4
+    type: Version_Change_Impact
+  Code_Count_Expansion_EVAR:
+    parent: ICD9_to_ICD10_Transition_Event
+    description: The quantitative increase in code volume (11%) when moving from ICD-9
+      to ICD-10 for EVAR complications.
+    layer: 4
+    type: Version_Change_Impact
+  Match_Type_Stratification:
+    parent: General_Equivalence_Mappings_GEM
+    description: Algorithm step segregating codes by match type (1:1, 1:multiple,
+      multiple:1) and precision (exact vs approximate).
+    layer: 4
+    type: Inclusion_Criteria
+  GEM_Validation_Metrics:
+    parent: Performance_Metrics_Comparative
+    description: Specific concordance and predictive value metrics used to validate
+      General Equivalence Mappings (GEM) translations.
+    layer: 3
+    type: Performance_Metric
+  Carotid_Code_Concordance:
+    parent: GEM_Validation_Metrics
+    description: The percent of valid ICD-10 codes out of the total ICD-10 codes obtained
+      during translation for carotid revascularization.
+    layer: 4
+    type: Positive_Predictive_Value
+  EVAR_Code_Concordance:
+    parent: GEM_Validation_Metrics
+    description: The percent of valid ICD-10 codes out of the total ICD-10 codes obtained
+      during translation for EVAR.
+    layer: 4
+    type: Positive_Predictive_Value
+  Manual_Physician_Review:
+    parent: Validation_Methodologies
+    description: Validation step where physicians manually compare ICD-9 and ICD-10
+      labels to determine concordance.
+    layer: 3
+    type: Inclusion_Criteria
+  AMI_ICD10_PPV_Metrics:
+    parent: Performance_Metrics_Comparative
+    description: Positive Predictive Value (PPV) metrics for AMI identification using
+      ICD-10 codes, validated against clinical chart reviews.
+    layer: 3
+    type: Performance_Metric
+  AMI_ICD10_PPV_Overall:
+    parent: AMI_ICD10_PPV_Metrics
+    description: The overall positive predictive value of ICD-10 diagnosis codes (I21,
+      I22) for identifying acute myocardial infarction.
+    layer: 4
+    type: Positive_Predictive_Value
+  AMI_ICD10_PPV_Principal:
+    parent: AMI_ICD10_PPV_Metrics
+    description: The positive predictive value when AMI codes are restricted to the
+      principal diagnosis position.
+    layer: 4
+    type: Positive_Predictive_Value
+  AMI_ICD10_PPV_Secondary:
+    parent: AMI_ICD10_PPV_Metrics
+    description: The positive predictive value when AMI codes are found only in secondary
+      diagnosis positions.
+    layer: 4
+    type: Positive_Predictive_Value
+  AMI_ICD10_PPV_STEMI_NSTEMI:
+    parent: AMI_ICD10_PPV_Metrics
+    description: Comparative PPV metrics distinguishing between ST-elevation (STEMI)
+      and non-ST-elevation (NSTEMI) myocardial infarction codes.
+    layer: 4
+    type: Positive_Predictive_Value
+  KPSC_EHR_Data:
+    parent: Data_Source_Requirements
+    description: Electronic Health Record data from Kaiser Permanente Southern California,
+      used for validating algorithm performance.
+    layer: 3
+    type: Data_Source
+  KPSC_Vaccine_Cohort_2018_2020:
+    parent: KPSC_EHR_Data
+    description: A study cohort comprising adult vaccine recipients (2018-2020) within
+      the KPSC system, used as the validation population.
+    layer: 4
+    type: Study_Era
+  ICD10_I21_I22_List:
+    parent: Inclusion_Criteria
+    description: The specific ICD-10 code range (I21 for AMI, I22 for subsequent AMI)
+      used as the standard definition for identification.
+    layer: 4
+    type: Code_Set
+  Principal_vs_Any_Position_Rule:
+    parent: Inclusion_Criteria
+    description: Algorithm logic differentiating between diagnoses found in the principal
+      position versus any position, which significantly impacts PPV.
+    layer: 4
+    type: Inclusion_Criteria
+  US_ICD9_to_ICD10_Specificy_Impact:
+    parent: Algorithm_Evolution_Context
+    description: The impact of increased clinical specificity in ICD-10 (e.g., laterality,
+      episode of care) on the accuracy of AMI identification.
+    layer: 3
+    type: Temporal_Transition
+  Acute_HF_Algorithm:
+    parent: Cardiovascular_Condition_Algorithms
+    description: Algorithm for identifying Acute Heart Failure using ICD-10 codes.
+    layer: 4
+    type: Algorithm_Specification
+  Acute_HF_Validation_vs_Charts:
+    parent: Performance_Metrics_Comparative
+    description: Validation metrics for Acute Heart Failure identification using ICD-10
+      codes against medical chart reviews.
+    layer: 3
+    type: Performance_Metric
+  Acute_HF_Principal_PPV:
+    parent: Acute_HF_Validation_vs_Charts
+    description: Positive Predictive Value of ICD-10 codes for Acute Heart Failure
+      when found in the principal diagnosis position.
+    layer: 4
+    type: Positive_Predictive_Value
+  Acute_HF_Any_Position_PPV:
+    parent: Acute_HF_Validation_vs_Charts
+    description: Positive Predictive Value of ICD-10 codes for Acute Heart Failure
+      when found in either the first or second diagnosis position.
+    layer: 4
+    type: Positive_Predictive_Value
+  Systolic_HF_Subtype_PPV:
+    parent: Acute_HF_Validation_vs_Charts
+    description: Positive Predictive Value of ICD-10 code I50.2 for identifying Heart
+      Failure with Reduced Ejection Fraction (HFrEF).
+    layer: 4
+    type: Positive_Predictive_Value
+  Diastolic_HF_Subtype_PPV:
+    parent: Acute_HF_Validation_vs_Charts
+    description: Positive Predictive Value of ICD-10 code I50.3 for identifying Heart
+      Failure with Preserved Ejection Fraction (HFpEF).
+    layer: 4
+    type: Positive_Predictive_Value
+  Medicare_FFS_Population_2015_2017:
+    parent: Medicare_FFS_Population
+    description: Medicare Fee-For-Service beneficiaries from Oct 2015 to Dec 2017
+      used for the Acute Heart Failure validation study.
+    layer: 4
+    type: Study_Context
+  Acute_HF_Subtype_Codes:
+    parent: Inclusion_Criteria
+    description: Specific ICD-10 code sets for Systolic (I50.2), Diastolic (I50.3),
+      Combined (I50.4), and Unspecified (I50.9) heart failure.
+    layer: 4
+    type: Code_Set
+  Acute_HF_Position_Logic:
+    parent: Inclusion_Criteria
+    description: Rules defining inclusion based on Principal Diagnosis vs First/Second
+      position logic for Acute Heart Failure.
+    layer: 4
+    type: Inclusion_Criteria

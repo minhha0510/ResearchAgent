@@ -1,0 +1,119 @@
+{
+  "question_coverage": [
+    {
+      "question": "What are the precise technical definitions used in CCW algorithms for cardiovascular conditions?",
+      "answerable": "Partial",
+      "current_answer": "Detailed definitions exist for Heart Failure (1 IP or 2 OP), Atrial Fibrillation (2-year lookback), and Stroke (exclusions for TBI). AMI definitions distinguish incident events from old MI.",
+      "blocking_gaps": [
+        "Precise ICD-10 code lists for IHD and AMI (beyond exclusions) are not fully enumerated in the evidence.",
+        "Definitions for other cardiovascular conditions (e.g., Hypertension, Peripheral Artery Disease) are missing."
+      ]
+    },
+    {
+      "question": "How do claim requirements and specific ICD-9/ICD-10 code sets differ across cardiovascular conditions?",
+      "answerable": "Yes",
+      "current_answer": "There is strong evidence on the evolution of claim requirements, specifically the shift for Heart Failure (adding SNF/HHA, increasing OP to 2) and AFib (extending lookback to 2 years) during the V27 to V30 transition.",
+      "blocking_gaps": []
+    },
+    {
+      "question": "What are the reported validation metrics for CCW cardiovascular algorithms, and how do they vary between pre-2015 and post-2015 eras?",
+      "answerable": "Partial",
+      "current_answer": "We have general validation metrics for IHD (Sens 63%, Spec 80%), Cerebrovascular (PPV 85-90%), and Stroke (PPV vs charts).",
+      "blocking_gaps": [
+        "No explicit comparison of validation metrics *between* ICD-9 and ICD-10 eras is present in the evidence.",
+        "Most validation stats lack a specific date stamp or version reference in the snippets provided."
+      ]
+    },
+    {
+      "question": "How does the inclusion of supplementary data or validation in different populations impact performance metrics?",
+      "answerable": "No",
+      "current_answer": null,
+      "blocking_gaps": [
+        "Evidence discusses VA vs Medicare in general study context terms, but no specific performance metric comparisons (e.g., 'Sensitivity in VA vs Sensitivity in Medicare') are available.",
+        "Impact of supplementary data (procedures) is not quantified."
+      ]
+    },
+    {
+      "question": "What are the quantified effects of the transition from ICD-9 (V27) to ICD-10 (V30) on cardiovascular condition prevalence?",
+      "answerable": "Partial",
+      "current_answer": "Quantified effects are available for Heart Failure (-16% prevalence) and Atrial Fibrillation (+52% prevalence).",
+      "blocking_gaps": [
+        "Missing quantified transition impact data for AMI, Ischemic Heart Disease, and Stroke."
+      ]
+    },
+    {
+      "question": "What harmonization methods and best practices are recommended to mitigate trend breaks?",
+      "answerable": "Partial",
+      "current_answer": "The existence of 'breaks in series' is acknowledged, and 'union flags' are mentioned as a concept.",
+      "blocking_gaps": [
+        "Specific, actionable harmonization methodologies (e.g., specific simulation techniques, statistical adjustment factors) are not detailed."
+      ]
+    },
+    {
+      "question": "How does the accuracy and utility of CCW algorithms compare to HCC or Elixhauser?",
+      "answerable": "Yes",
+      "current_answer": "Comparative analysis is strong: CCW is longitudinal/chronic (once flagged, always flagged) and more sensitive (15-22% higher prevalence) compared to HCC (payment-focused, annual reset) and Elixhauser (index admission focused).",
+      "blocking_gaps": []
+    }
+  ],
+  "audit_summary": {
+    "consensus_level": "80%",
+    "major_tensions": [
+      {
+        "concept": "Algorithmic_Break_in_Series",
+        "description": "Significant tension exists between the goal of longitudinal tracking and the reality of definition changes (V27 vs V30) which caused massive prevalence swings (+52% for AFib, -16% for HF).",
+        "severity": "High"
+      },
+      {
+        "concept": "CCW_vs_HCC_Comparison",
+        "description": "Methodological mismatch: CCW favors sensitivity for surveillance, while HCC favors specificity for payment, leading to diverging prevalence estimates for the 'same' condition.",
+        "severity": "Medium"
+      }
+    ]
+  },
+  "epistemic_status": [
+    {
+      "node_name": "Heart_Failure_Rule_Evolution",
+      "status": "Verified",
+      "critique": "Supported by specific technical documentation details (claim count changes) and quantified outcome data (prevalence drop)."
+    },
+    {
+      "node_name": "Atrial_Fibrillation_Lookback",
+      "status": "Verified",
+      "critique": "Clear evidence of method change (1yr to 2yr lookback) and resulting impact (+52% prevalence)."
+    },
+    {
+      "node_name": "IHD_Validation_vs_Self_Report",
+      "status": "Under-supported",
+      "critique": "Relies on a single metric (Sens 63%) without clear attribution to a specific algorithm version (ICD-9 vs ICD-10) or study date."
+    },
+    {
+      "node_name": "Harmonization_Technique",
+      "status": "Under-supported",
+      "critique": "The concept is present as a necessity ('must be harmonized'), but the graph lacks nodes or evidence defining *how* to do it."
+    }
+  ],
+  "research_backlog": [
+    {
+      "priority": 1,
+      "blocks_question": "What are the quantified effects of the transition...?",
+      "missing_info": "Quantified V27->V30 prevalence changes for AMI and Stroke.",
+      "targeted_query": "CCW AMI Stroke prevalence change ICD-9 to ICD-10 V27 V30",
+      "reasoning": "We have this data for HF and AFib, creating an unbalanced view of the cardiovascular domain transition."
+    },
+    {
+      "priority": 2,
+      "blocks_question": "What harmonization methods... are recommended...?",
+      "missing_info": "Specific statistical or algorithmic methods for harmonizing CCW trend breaks.",
+      "targeted_query": "methods to harmonize ICD-9 ICD-10 trend breaks administrative claims",
+      "reasoning": "Knowing a break exists is insufficient; researchers need the 'how-to' for fixing it."
+    },
+    {
+      "priority": 3,
+      "blocks_question": "What are the reported validation metrics... vary between... eras?",
+      "missing_info": "ICD-10 specific validation studies for IHD and AMI.",
+      "targeted_query": "validity of ICD-10 codes for myocardial infarction ischemic heart disease administrative data PPV sensitivity",
+      "reasoning": "Current validation metrics in the graph are generic; verifying if ICD-10 improved or worsened accuracy is key."
+    }
+  ]
+}

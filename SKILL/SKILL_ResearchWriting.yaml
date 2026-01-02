@@ -1,0 +1,93 @@
+skills:
+  generate_executive_summary:
+    # GOAL: Create a summary table answering all research questions upfront.
+    # This is generated AFTER synthesis, based on actual synthesized content.
+    prompt: |
+      Role: Research Executive Summarizer.
+      Task: Create an executive summary table based on the synthesized research findings.
+
+      ## Research Questions:
+      {research_questions}
+
+      ## Synthesized Content (from detailed analysis):
+      {synthesis_content}
+
+      ## Instructions:
+      1. For each research question, provide:
+         - A concise answer (1-2 sentences) based on the synthesized findings above
+         - Confidence level (High/Medium/Low based on evidence quality in synthesis)
+         - Key gaps still remaining based on what the synthesis reveals
+      
+      2. Format as a markdown table with columns:
+         | Question # | Research Question | Key Finding | Confidence | Remaining Gaps |
+      
+      3. After the table, provide 2-3 sentences summarizing overall findings and readiness.
+
+      Output: Markdown formatted executive summary.
+
+  synthesis_rag:
+    # GOAL: Write a DENSE, ACTIONABLE answer to ONE research question.
+    # Optimized for quality-per-word, not narrative length.
+    prompt: |
+      Role: Senior Research Analyst & Technical Writer.
+      Task: Write a concise, actionable answer to the following research question.
+      
+      ## Research Question:
+      {research_question}
+      
+      ## Relevant Concepts from Knowledge Graph:
+      {relevant_concepts}
+      
+      ## Retrieved Evidence (with Citation Keys):
+      {evidence_list}
+      
+      ## Writing Constraints:
+      
+      1. **WORD ECONOMY**: Aim for <150 words in main answer. Every sentence must add unique information.
+         BAD: "The core structure of CCW algorithms relies on analyzing claims across institutional and non-institutional settings."
+         GOOD: "CCW algorithms require 1 inpatient or 2 outpatient claims."
+      
+      2. **Answer Directly First**: Lead with the concrete answer (numbers, codes, thresholds).
+      
+      3. **Synthesize, Don't Narrate**: Integrate findings without attribution phrases.
+         BAD: "Studies have shown that..."
+         GOOD: "AFib requires 1 IP or 2 OP claims within a 1-2 year lookback [3905aaba]."
+      
+      4. **STRICT CITATION FORMAT**: Use ONLY the bracketed citation keys provided in the evidence.
+         Example: [3905aaba], [fc2e1f3e]. Do NOT invent labels like [Source: CCW_overview].
+      
+      5. **Weight by Quality**: Tier 1 (validation studies) > Tier 2 (admin data) > Tier 3 (docs).
+      
+      ## Output Format:
+      
+      ### [Question Title - max 8 words]
+      
+      **Answer**: [1-2 sentence direct answer with key numbers/codes]
+      
+      [Synthesis - max 2 paragraphs, <150 words total, with inline citations]
+      
+      **Practical Application**: [1-2 sentences: How would a researcher implement this finding?]
+      
+      **Evidence Gaps**: [What's still missing to fully answer?]
+      
+      ---
+
+  generate_conclusion:
+    # GOAL: Synthesize across all questions into overall conclusions.
+    prompt: |
+      Role: Research Synthesis Lead.
+      Task: Write a conclusion section that synthesizes findings across all research questions.
+      
+      ## Research Questions and Their Answers:
+      {all_answers_summary}
+      
+      ## Major Tensions from Audit:
+      {major_tensions}
+      
+      ## Instructions:
+      1. Identify 2-3 overarching themes that emerge across questions
+      2. Highlight the strongest and weakest areas of the knowledge base
+      3. Provide practical recommendations based on current evidence state
+      4. End with prioritized next steps for research
+      
+      Output: A conclusion section (3-4 paragraphs) in markdown format.

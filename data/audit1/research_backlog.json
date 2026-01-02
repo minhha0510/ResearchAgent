@@ -1,0 +1,23 @@
+[
+  {
+    "priority": 1,
+    "blocks_question": "What are the quantified effects of the transition...?",
+    "missing_info": "Quantified V27->V30 prevalence changes for AMI and Stroke.",
+    "targeted_query": "CCW AMI Stroke prevalence change ICD-9 to ICD-10 V27 V30",
+    "reasoning": "We have this data for HF and AFib, creating an unbalanced view of the cardiovascular domain transition."
+  },
+  {
+    "priority": 2,
+    "blocks_question": "What harmonization methods... are recommended...?",
+    "missing_info": "Specific statistical or algorithmic methods for harmonizing CCW trend breaks.",
+    "targeted_query": "methods to harmonize ICD-9 ICD-10 trend breaks administrative claims",
+    "reasoning": "Knowing a break exists is insufficient; researchers need the 'how-to' for fixing it."
+  },
+  {
+    "priority": 3,
+    "blocks_question": "What are the reported validation metrics... vary between... eras?",
+    "missing_info": "ICD-10 specific validation studies for IHD and AMI.",
+    "targeted_query": "validity of ICD-10 codes for myocardial infarction ischemic heart disease administrative data PPV sensitivity",
+    "reasoning": "Current validation metrics in the graph are generic; verifying if ICD-10 improved or worsened accuracy is key."
+  }
+]
